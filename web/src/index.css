@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 20% 98.5%;
+    --foreground: 222 47% 11%;
+    --surface: 0 0% 100%;
+    --surface-elevated: 240 12% 96%;
+    --border: 240 6% 89%;
+    --input: 240 6% 87%;
+    --ring: 243 75% 59%;
+    --primary: 243 75% 59%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 94%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 240 5% 94%;
+    --muted-foreground: 215 16% 42%;
+    --accent: 240 5% 93%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 69% 31%;
+    --success-foreground: 0 0% 100%;
+    --warning: 32 95% 44%;
+    --warning-foreground: 0 0% 100%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 96%;
+    --surface: 240 6% 7%;
+    --surface-elevated: 240 5% 10.5%;
+    --border: 240 5% 15.5%;
+    --input: 240 5% 18%;
+    --ring: 239 84% 72%;
+    --primary: 239 84% 67%;
+    --primary-foreground: 240 10% 4%;
+    --secondary: 240 5% 13%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 240 5% 13%;
+    --muted-foreground: 240 5% 63%;
+    --accent: 240 5% 14%;
+    --accent-foreground: 0 0% 96%;
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 158 64% 48%;
+    --success-foreground: 240 10% 4%;
+    --warning: 38 92% 55%;
+    --warning-foreground: 240 10% 4%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Refined scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+}
+
+.cs-grid-bg {
+  background-image:
+    linear-gradient(to right, hsl(var(--border) / 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--border) / 0.35) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.cs-markdown h1 {
+  @apply text-xl font-semibold tracking-tight mt-6 mb-3 first:mt-0 text-foreground;
+}
+.cs-markdown h2 {
+  @apply text-base font-semibold tracking-tight mt-5 mb-2.5 pb-1.5 border-b border-border/70 first:mt-0 text-foreground;
+}
+.cs-markdown h3 {
+  @apply text-sm font-semibold mt-4 mb-2 text-foreground;
+}
+.cs-markdown p {
+  @apply text-sm leading-relaxed text-muted-foreground mb-3;
+}
+.cs-markdown ul {
+  @apply list-disc pl-5 mb-3 space-y-1.5 text-sm text-muted-foreground;
+}
+.cs-markdown ol {
+  @apply list-decimal pl-5 mb-3 space-y-1.5 text-sm text-muted-foreground;
+}
+.cs-markdown li strong {
+  @apply text-foreground font-medium;
+}
+.cs-markdown strong {
+  @apply text-foreground font-semibold;
+}
+.cs-markdown code {
+  @apply font-mono text-[12px] px-1.5 py-0.5 rounded bg-surface-elevated border border-border/60 text-foreground;
+}
+.cs-markdown pre {
+  @apply bg-surface-elevated border border-border rounded-md p-3 overflow-x-auto mb-3;
+}
+.cs-markdown pre code {
+  @apply bg-transparent border-0 p-0 text-xs;
+}
+.cs-markdown blockquote {
+  @apply border-l-2 border-primary/50 pl-3 italic text-muted-foreground my-3 text-sm;
+}
+.cs-markdown table {
+  @apply w-full text-xs border-collapse mb-4;
+}
+.cs-markdown th {
+  @apply text-left font-medium text-foreground border-b border-border px-2.5 py-2 bg-surface-elevated;
+}
+.cs-markdown td {
+  @apply border-b border-border/60 px-2.5 py-2 text-muted-foreground;
+}

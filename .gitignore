@@ -1,0 +1,85 @@
+# Environment variables - NEVER commit these
+.env
+.env.local
+.env.production
+Backend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+.installed.cfg
+lib/
+!web/src/lib/
+!web/src/lib/**
+lib64/
+MANIFEST
+
+# Virtual environments
+codevenv/
+venv/
+env/
+ENV/
+.venv/
+
+# Temporary repository clones (created at runtime)
+archonix_clone_*/
+codesage_enhanced_*/
+/tmp/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V7
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Logs
+*.log
+logs/
+
+# Node
+node_modules/
+.next/
+dist/
+*.tsbuildinfo
+
+# Internal audit / QA reports (never commit)
+CODESAGE_*.md
+*_AUDIT.md
+*_IMPLEMENTATION_REPORT.md
